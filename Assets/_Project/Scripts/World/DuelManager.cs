@@ -23,6 +23,7 @@ namespace Miyagi.World
         [SerializeField] private DialogueRunner dialogueRunner;
         [SerializeField] private DuelHUD duelHud;
         [SerializeField] private InteractableNPC introNpc;
+        [SerializeField] private DojoTrainingSequence trainingSequence;
 
         [Header("Current Encounter Config")]
         [SerializeField] private string encounterId = "dojo_airi_first";
@@ -96,14 +97,18 @@ namespace Miyagi.World
 
             if (duelHud != null)
             {
-                duelHud.Bind(playerFighter, opponentFighter, dialogueRunner, _storyState);
+                duelHud.Bind(playerFighter, opponentFighter, dialogueRunner, _storyState, trainingSequence);
             }
 
             if (introNpc != null)
             {
                 // 15-20 min slice mode: Kaito explores the dojo first, then presses [F] to challenge Genzan.
                 introNpc.OnInteracted += HandleIntroNpcInteracted;
-                if (_playerController != null) _playerController.SetInputBlocked(false);
+                if (_playerController != null)
+                {
+                    _playerController.SetLockOnEnabled(false);
+                    _playerController.SetInputBlocked(false);
+                }
                 if (_opponentBrain != null) _opponentBrain.SetPaused(true);
                 if (_playerInteractor != null) _playerInteractor.SetInteractionEnabled(true);
                 GameEvents.RaiseSystemNotice($"Explore the dojo — approach {introNpc.NpcName} and press [F]");
@@ -142,6 +147,7 @@ namespace Miyagi.World
         {
             _duelActive = true;
             _performance.Begin();
+            if (_playerController != null) _playerController.SetLockOnEnabled(true);
             SetCombatControlsActive(true);
             GameEvents.RaiseSystemNotice("DUEL START");
         }
@@ -171,7 +177,8 @@ namespace Miyagi.World
             _performance.Tick(Time.deltaTime);
 
             // First-duel story rule: Airi must win canonically, while respecting strong player performance.
-            if (enforceCanonicalLoss && opponentFighter.CurrentHealth <= opponentFighter.MaxHealth * canonicalCounterThreshold)
+            bool trainingActive = trainingSequence != null && trainingSequence.IsActive;
+            if (!trainingActive && enforceCanonicalLoss && opponentFighter.CurrentHealth <= opponentFighter.MaxHealth * canonicalCounterThreshold)
             {
                 GameEvents.RaiseSystemNotice($"{opponentFighter.Data.displayName} reads your rhythm and disarms you!");
                 playerFighter.Disarm();
@@ -238,9 +245,19 @@ namespace Miyagi.World
                 var lines = playerWon ? _dialogueData.onWinLines : _dialogueData.onLoseLines;
                 dialogueRunner.PlayLines(lines, () =>
                 {
-                    GameEvents.RaiseSystemNotice(playerWon
-                        ? $"Victory (+{insight} Insight)"
-                        : $"Defeat is part of growth (+{insight} Insight) — press R to rematch");
+                    if (!playerWon && enforceCanonicalLoss && trainingSequence != null && !_storyState.HasFlag("dojo_training_complete"))
+                    {
+                        playerFighter.ResetForDuel();
+                        opponentFighter.ResetForDuel();
+                        trainingSequence.BeginTraining(playerFighter, _storyState);
+                        StartDuel();
+                    }
+                    else
+                    {
+                        GameEvents.RaiseSystemNotice(playerWon
+                            ? $"Victory (+{insight} Insight)"
+                            : $"Defeat is part of growth (+{insight} Insight) — press R to rematch");
+                    }
                 });
             }
         }

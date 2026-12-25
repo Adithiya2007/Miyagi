@@ -111,13 +111,18 @@ namespace Miyagi.EditorTools
                 cam.transform.LookAt(new Vector3(0f, 1.3f, 0f));
             }
 
-            // 7. Save scene and ping it in Project window.
+            // 7. Save scene, auto-attach real Mixamo fighters if present, and ping scene in Project window.
             EditorSceneManager.SaveScene(scene, ScenePath);
+            if (AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Animations/Mixamo/Ch24_nonPBR.fbx") != null ||
+                AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Animations/Mixamo/Kachujin G Rosales.fbx") != null)
+            {
+                HumanoidSetupHelper.AutoSetupRealFightersAndAnimations();
+            }
             AssetDatabase.Refresh();
             Object sceneAsset = AssetDatabase.LoadAssetAtPath<Object>(ScenePath);
             if (sceneAsset != null) Selection.activeObject = sceneAsset;
 
-            Debug.Log("[Miyagi] Greybox Dojo scene built and saved at " + ScenePath + ". Press Play to duel Airi!");
+            Debug.Log("[Miyagi] Dojo scene built and saved at " + ScenePath + ". Press Play to duel Airi!");
         }
 
         private static void BuildDojoEnvironment(Material wood, Material stone, Material wall, Material pillar)

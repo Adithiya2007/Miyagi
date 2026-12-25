@@ -19,6 +19,7 @@ namespace Miyagi.Player
         [SerializeField] private Transform lockOnTarget;
 
         [Header("Tuning")]
+        [SerializeField] private bool driveCameraDirectly = true;
         [SerializeField] private float rotationSpeed = 12f;
         [SerializeField] private float gravity = -20f;
         [SerializeField] private float mouseSensitivity = 2.2f;
@@ -36,6 +37,8 @@ namespace Miyagi.Player
 
         public void SetInputBlocked(bool blocked) => _inputBlocked = blocked;
         public void SetLockOnTarget(Transform target) => lockOnTarget = target;
+        public void SetLockOnEnabled(bool locked) => _isLockedOn = locked;
+        public void SetDriveCameraDirectly(bool direct) => driveCameraDirectly = direct;
 
         private void Awake()
         {
@@ -66,7 +69,7 @@ namespace Miyagi.Player
                 _isLockedOn = !_isLockedOn;
             }
 
-            if (cameraTransform == null) return;
+            if (cameraTransform == null || !driveCameraDirectly) return;
 
             if (!_isLockedOn || lockOnTarget == null)
             {

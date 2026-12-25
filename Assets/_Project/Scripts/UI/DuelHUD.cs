@@ -2,6 +2,7 @@ using Miyagi.Combat;
 using Miyagi.Core;
 using Miyagi.Dialogue;
 using Miyagi.Interaction;
+using Miyagi.World;
 using UnityEngine;
 
 namespace Miyagi.UI
@@ -21,6 +22,7 @@ namespace Miyagi.UI
         private DialogueRunner _dialogue;
         private StoryState _storyState;
         private PlayerInteractor _interactor;
+        private DojoTrainingSequence _training;
 
         private string _notice = "";
         private float _noticeTimer;
@@ -34,12 +36,13 @@ namespace Miyagi.UI
         private GUIStyle _dialogueTextStyle;
         private Texture2D _whiteTex;
 
-        public void Bind(SwordFighter player, SwordFighter opponent, DialogueRunner dialogue, StoryState storyState)
+        public void Bind(SwordFighter player, SwordFighter opponent, DialogueRunner dialogue, StoryState storyState, DojoTrainingSequence training = null)
         {
             _player = player;
             _opponent = opponent;
             _dialogue = dialogue;
             _storyState = storyState;
+            _training = training;
             _interactor = player != null ? player.GetComponent<PlayerInteractor>() : null;
         }
 
@@ -179,9 +182,18 @@ namespace Miyagi.UI
             // Top-center: System notice banner.
             if (_noticeTimer > 0f)
             {
-                Rect nRect = new Rect(RefWidth * 0.5f - 210, 22, 420, 32);
+                Rect nRect = new Rect(RefWidth * 0.5f - 230, 22, 460, 32);
                 DrawFilledRect(nRect, new Color(0.08f, 0.10f, 0.14f, 0.86f));
                 GUI.Label(nRect, _notice, _centerBoldStyle);
+            }
+
+            // Below top banner: Live Dojo Training objective.
+            if (_training != null && _training.IsActive && (_dialogue == null || !_dialogue.IsPlaying))
+            {
+                Rect trRect = new Rect(RefWidth * 0.5f - 250, 62, 500, 32);
+                DrawFilledRect(trRect, new Color(0.10f, 0.24f, 0.36f, 0.88f));
+                DrawBorder(trRect, new Color(0.35f, 0.78f, 1f, 0.85f), 1.5f);
+                GUI.Label(trRect, _training.CurrentObjectiveText, _centerBoldStyle);
             }
 
             // Bottom-center: Dialogue box.
