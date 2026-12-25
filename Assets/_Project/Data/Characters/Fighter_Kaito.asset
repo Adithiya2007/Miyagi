@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11ab3bb7dbfc8fb468b385a83cb0be57, type: 3}
+  m_Name: Fighter_Kaito
+  m_EditorClassIdentifier: Assembly-CSharp::Miyagi.Combat.FighterData
+  fighterId: kaito
+  displayName: Kaito Miyagi
+  maxHealth: 110
+  maxPosture: 100
+  moveSpeed: 5
+  strafeSpeed: 3.4
+  dodgeDistance: 3.5
+  lightCombo:
+  - {fileID: 11400000, guid: 11040dd8f9043d141a36c198b3e9eb20, type: 2}
+  - {fileID: 11400000, guid: be6fca1559a97164581df89817cc239b, type: 2}
+  - {fileID: 11400000, guid: 01070e18b51e51443ae786cf29219ba5, type: 2}
+  heavyAttack: {fileID: 11400000, guid: 700385578e6d6d1448798a42782f5cc4, type: 2}
+  patience: 0.35
+  aggression: 0.7
+  parryChance: 0.25
+  dodgeChance: 0.3
+  preferredSpacing: 2.3
+  attackCooldown: 1.1
+  hasPresenceSensing: 0

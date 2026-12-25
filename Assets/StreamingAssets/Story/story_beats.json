@@ -1,0 +1,68 @@
+{
+  "beats": [
+    {
+      "id": "dojo_first_encounter",
+      "title": "First Encounter at Genzan's Dojo",
+      "zone": "Dojo_Genzan",
+      "requiredFlags": [],
+      "grantFlags": ["met_genzan", "met_airi", "lost_to_airi_first"],
+      "description": "Kaito challenges Master Genzan, is paired against Airi, underestimates her, and suffers a humiliating defeat."
+    },
+    {
+      "id": "dojo_training",
+      "title": "Training With Airi",
+      "zone": "Dojo_Genzan",
+      "requiredFlags": ["lost_to_airi_first"],
+      "grantFlags": ["dojo_training_started"],
+      "description": "Kaito begs to stay and learns patience, footwork, timing, and reading opponents."
+    },
+    {
+      "id": "first_separation",
+      "title": "The First Separation",
+      "zone": "Dojo_Genzan",
+      "requiredFlags": ["dojo_training_started"],
+      "grantFlags": ["airi_illness_revealed", "received_genzan_sword"],
+      "description": "Airi falls ill and urges Kaito to travel. Master Genzan entrusts Kaito with the family sword."
+    },
+    {
+      "id": "broken_sword_arc",
+      "title": "The Broken Sword Arc",
+      "zone": "Forge_Blacksmith",
+      "requiredFlags": ["received_genzan_sword", "sword_broken"],
+      "grantFlags": ["sword_reforged", "soul_infusion_understood"],
+      "description": "After over-forcing Ki causes Genzan's blade to shatter, the blacksmith teaches Kaito to synchronize Soul Infusion and reforges the sword."
+    },
+    {
+      "id": "two_year_timeskip",
+      "title": "The Two-Year Timeskip",
+      "zone": "Dojo_Genzan",
+      "requiredFlags": ["sword_reforged"],
+      "grantFlags": ["timeskip_complete"],
+      "description": "Kaito dedicates two years to disciplined training, developing One Sword Style and deeper Ki mastery."
+    },
+    {
+      "id": "airi_final_rematch",
+      "title": "Return — Kaito and Airi's Final Fight",
+      "zone": "Dojo_Genzan",
+      "requiredFlags": ["timeskip_complete"],
+      "grantFlags": ["defeated_airi", "bias_overcome", "airi_farewell_complete"],
+      "description": "Kaito returns, disarms Airi in their emotional final fight, acknowledges her strength, and departs while Airi remains alive cheering him on."
+    },
+    {
+      "id": "ending_a",
+      "title": "Ending A: The Greatest Swordsman",
+      "zone": "FinalArena_Ryuken",
+      "requiredFlags": ["defeated_ryuken"],
+      "grantFlags": ["ending_greatest_swordsman"],
+      "description": "Prepared through discipline and Ki mastery, Kaito withstands Ryuken's clash and disarms him with the restored sword."
+    },
+    {
+      "id": "ending_b",
+      "title": "Ending B: The Unfinished Dream",
+      "zone": "FinalArena_Ryuken",
+      "requiredFlags": ["lost_to_ryuken_final"],
+      "grantFlags": ["ending_unfinished_dream"],
+      "description": "Entering unprepared, Kaito falls to Ryuken. The world continues and the title remains with Ryuken."
+    }
+  ]
+}

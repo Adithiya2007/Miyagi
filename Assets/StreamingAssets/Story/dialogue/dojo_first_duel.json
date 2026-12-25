@@ -1,0 +1,79 @@
+{
+  "encounterId": "dojo_airi_first",
+  "preDuelLines": [
+    {
+      "speaker": "Kaito",
+      "mood": "arrogant",
+      "text": "I'm here to challenge Master Genzan. Don't waste my time.",
+      "requiredFlag": "",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Master Genzan",
+      "mood": "calm",
+      "text": "If you wish to test yourself, face my best student first. Airi, step forward.",
+      "requiredFlag": "",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Kaito",
+      "mood": "insulted",
+      "text": "A girl? You're mocking me, old man. Fine—I'll end this in ten seconds.",
+      "requiredFlag": "",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Airi",
+      "mood": "calm",
+      "text": "Then show me what ten seconds of pride looks like.",
+      "requiredFlag": "",
+      "setFlag": "first_duel_started"
+    }
+  ],
+  "onLoseLines": [
+    {
+      "speaker": "Kaito",
+      "mood": "shocked",
+      "text": "Wait... how did she read every single strike? I was faster than her!",
+      "requiredFlag": "",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Airi",
+      "mood": "impressed",
+      "text": "You actually pushed me back for a moment. Most challengers don't even make me adjust my stance.",
+      "requiredFlag": "first_duel_pressed_airi",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Airi",
+      "mood": "calm",
+      "text": "You kept your footing longer than most. Still, speed alone won't win when you telegraph your intent.",
+      "requiredFlag": "first_duel_held_ground",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Airi",
+      "mood": "calm",
+      "text": "You swung with pride, not observation. Speed means nothing when your opponent already knows where you're going.",
+      "requiredFlag": "first_duel_overwhelmed",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Master Genzan",
+      "mood": "stern",
+      "text": "Talent without discipline breaks at the first wall. Now you know how far you have to walk.",
+      "requiredFlag": "",
+      "setFlag": "lost_to_airi_first"
+    }
+  ],
+  "onWinLines": [
+    {
+      "speaker": "Airi",
+      "mood": "surprised",
+      "text": "You held your composure well. There is more to your sword than raw force.",
+      "requiredFlag": "",
+      "setFlag": "impressed_airi_early"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "encounterId": "dojo_airi_rematch",
+  "preDuelLines": [
+    {
+      "speaker": "Airi",
+      "mood": "warm",
+      "text": "Two years... and you still carry just one blade. Show me what the world taught you, Kaito.",
+      "requiredFlag": "timeskip_complete",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Kaito",
+      "mood": "focused",
+      "text": "Everything I've learned started right here in this dojo. I won't hold back.",
+      "requiredFlag": "",
+      "setFlag": ""
+    }
+  ],
+  "onWinLines": [
+    {
+      "speaker": "Kaito",
+      "mood": "honest",
+      "text": "I was wrong, Airi. I thought being a boy made me naturally better than you. But you were stronger than me from the very beginning. You taught me what being a swordsman actually means.",
+      "requiredFlag": "",
+      "setFlag": "bias_overcome"
+    },
+    {
+      "speaker": "Airi",
+      "mood": "smiling",
+      "text": "You finally did it, Kaito.",
+      "requiredFlag": "",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Kaito",
+      "mood": "grateful",
+      "text": "I wouldn't have made it this far without you.",
+      "requiredFlag": "",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Airi",
+      "mood": "warm",
+      "text": "I'm glad I got to fight you one last time. Seeing how far you've come makes me happy. I don't think I can continue fighting anymore, Kaito. But you still have a whole world waiting for you.",
+      "requiredFlag": "",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Airi",
+      "mood": "hopeful",
+      "text": "Don't stop here. And when you finally become the greatest swordsman in the world, don't forget where your journey began.",
+      "requiredFlag": "",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Kaito",
+      "mood": "determined",
+      "text": "I won't forget. I promise.",
+      "requiredFlag": "",
+      "setFlag": ""
+    },
+    {
+      "speaker": "Airi",
+      "mood": "smiling",
+      "text": "Good luck, Kaito. I'll be cheering for you.",
+      "requiredFlag": "",
+      "setFlag": "airi_farewell_complete"
+    }
+  ],
+  "onLoseLines": [
+    {
+      "speaker": "Airi",
+      "mood": "calm",
+      "text": "Close... closer than ever. Catch your breath and read the opening again.",
+      "requiredFlag": "",
+      "setFlag": "rematch_airi_retry"
+    }
+  ]
+}

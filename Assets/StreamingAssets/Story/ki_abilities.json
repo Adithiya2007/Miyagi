@@ -1,0 +1,28 @@
+{
+  "abilities": [
+    {
+      "id": "presence_sensing",
+      "name": "Presence Sensing",
+      "mutuallyExclusiveWith": "zero_presence",
+      "kiDrainPerSecond": 6.0,
+      "basicEffect": "Detects approaching hostiles and flags untyped incoming attack intent.",
+      "advancedEffect": "Reveals incoming attack direction (Left, Right, Overhead, Thrust) and extended parry read cue."
+    },
+    {
+      "id": "soul_infusion",
+      "name": "Soul Infusion",
+      "mutuallyExclusiveWith": "",
+      "kiDrainPerSecond": 8.0,
+      "basicEffect": "Increases blade cutting damage and guard durability; risks Blade Stress if Ki control is low.",
+      "advancedEffect": "Precision synchronization reduces excess stress on Genzan's sword and withstands legendary clashes."
+    },
+    {
+      "id": "zero_presence",
+      "name": "Zero Presence",
+      "mutuallyExclusiveWith": "presence_sensing",
+      "kiDrainPerSecond": 14.0,
+      "basicEffect": "Completely suppresses presence from enemy Presence Sensing and AI lock-on prediction while remaining visible/audible. Disables user's own Presence Sensing.",
+      "advancedEffect": "Sustained low-drain suppression allowing clean blind-spot openings against master opponents."
+    }
+  ]
+}

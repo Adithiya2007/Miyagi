@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8482e34dce0cbbb40893d748fbf81663, type: 3}
+  m_Name: ATK_Light_3
+  m_EditorClassIdentifier: Assembly-CSharp::Miyagi.Combat.AttackData
+  attackId: ATK_Light_3
+  direction: 2
+  isHeavy: 0
+  healthDamage: 20
+  postureDamage: 26
+  bladeStressOnClash: 12
+  windupDuration: 0.32
+  activeDuration: 0.18
+  recoveryDuration: 0.38
+  lungeDistance: 1.3
+  animatorTrigger: LightAttack3

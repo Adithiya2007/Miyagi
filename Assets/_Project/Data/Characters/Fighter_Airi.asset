@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11ab3bb7dbfc8fb468b385a83cb0be57, type: 3}
+  m_Name: Fighter_Airi
+  m_EditorClassIdentifier: Assembly-CSharp::Miyagi.Combat.FighterData
+  fighterId: airi
+  displayName: Airi
+  maxHealth: 135
+  maxPosture: 120
+  moveSpeed: 4.8
+  strafeSpeed: 3.6
+  dodgeDistance: 3.6
+  lightCombo:
+  - {fileID: 11400000, guid: be6fca1559a97164581df89817cc239b, type: 2}
+  - {fileID: 11400000, guid: 11040dd8f9043d141a36c198b3e9eb20, type: 2}
+  - {fileID: 11400000, guid: 01070e18b51e51443ae786cf29219ba5, type: 2}
+  heavyAttack: {fileID: 11400000, guid: f7c80427438935f42bd289d58cd19cf4, type: 2}
+  patience: 0.85
+  aggression: 0.42
+  parryChance: 0.62
+  dodgeChance: 0.42
+  preferredSpacing: 2.5
+  attackCooldown: 1.15
+  hasPresenceSensing: 1

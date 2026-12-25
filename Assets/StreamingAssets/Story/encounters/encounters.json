@@ -1,0 +1,56 @@
+{
+  "encounters": [
+    {
+      "id": "dojo_airi_first",
+      "displayName": "Airi — First Dojo Duel",
+      "zone": "Dojo_Genzan",
+      "dialogueFile": "dialogue/dojo_first_duel.json",
+      "isNonLethal": true,
+      "allowsRematch": true,
+      "canBreakBlade": false,
+      "insightOnLose": 30,
+      "insightOnWin": 60,
+      "winFlag": "impressed_airi_early",
+      "loseFlag": "lost_to_airi_first"
+    },
+    {
+      "id": "overwhelming_blade_break",
+      "displayName": "Overwhelming Wanderer — Blade Stress Trial",
+      "zone": "Mountain_Pass",
+      "dialogueFile": "",
+      "isNonLethal": true,
+      "allowsRematch": true,
+      "canBreakBlade": true,
+      "insightOnLose": 80,
+      "insightOnWin": 120,
+      "winFlag": "survived_overwhelming_duel",
+      "loseFlag": "lost_overwhelming_duel"
+    },
+    {
+      "id": "dojo_airi_rematch",
+      "displayName": "Airi — The Final Fight",
+      "zone": "Dojo_Genzan",
+      "dialogueFile": "dialogue/airi_final_fight.json",
+      "isNonLethal": true,
+      "allowsRematch": true,
+      "canBreakBlade": false,
+      "insightOnLose": 40,
+      "insightOnWin": 150,
+      "winFlag": "defeated_airi",
+      "loseFlag": "rematch_airi_retry"
+    },
+    {
+      "id": "final_ryuken_kurogane",
+      "displayName": "Ryuken Kurogane — World's Greatest Swordsman",
+      "zone": "FinalArena_Ryuken",
+      "dialogueFile": "",
+      "isNonLethal": false,
+      "allowsRematch": false,
+      "canBreakBlade": true,
+      "insightOnLose": 0,
+      "insightOnWin": 0,
+      "winFlag": "defeated_ryuken",
+      "loseFlag": "lost_to_ryuken_final"
+    }
+  ]
+}
